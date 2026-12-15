@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dog Explorer</title>
+<link rel="stylesheet" href="style.css">
+<script src="breeds.js" defer></script><script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg width="0" height="0" class="absolute"><symbol id="paw" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="4" cy="10" rx="2.3" ry="3.2" transform="rotate(-22 4 10)"/><ellipse cx="20" cy="10" rx="2.3" ry="3.2" transform="rotate(22 20 10)"/><ellipse cx="9" cy="5.5" rx="2.2" ry="3.3"/><ellipse cx="15" cy="5.5" rx="2.2" ry="3.3"/><path d="M5 18Q5 15 9 12Q12 9 15 12Q22 18 18 21C16 23 14 21 12 21S5 24 5 18"/></symbol></svg>
+<header><div class="wrap flex items-center justify-between py-4">
+<a href="#top" class="flex items-center gap-2 font-bold text-lg"><span class="logo"><svg><use href="#paw"/></svg></span>Dog Explorer</a>
+<nav class="flex gap-1 md:gap-4"><a class="active" href="#discover">Discover</a><a href="#breeds">Breeds</a><a href="#gallery">Gallery</a></nav>
+<button id="theme" aria-label="Toggle light mode" class="circle">☾</button>
+</div></header>
+<main>
+<section id="discover"><div class="wrap grid items-center gap-9 md:grid-cols-[55%_40%] justify-between pt-7 pb-10">
+<div><small>✧ Daily Joy Feed</small>
+<h1>Meet a New <span>Friend</span></h1>
+<p class="md:text-lg">Discover dogs from around the world, one adorable face at a time.<br>Pure companionship, heart-melting grins, and gentle spirits.</p>
+<div class="flex gap-3 my-8"><button id="shuffle" class="primary">⤨ Show Another</button><a class="btn" href="#breeds">Explore Breeds ↓</a></div>
+<div class="grid grid-cols-3 gap-3 max-w-lg" id="stats"></div></div>
+<article class="hero rounded-[32px] p-4">
+<div class="relative overflow-hidden rounded-[26px]"><img id="cover" class="w-full aspect-[1.07] object-cover" src="assets/06.jpg" alt="Golden Retriever">
+<div class="absolute inset-x-4 top-4 flex justify-between"><b id="breed"></b><b class="active" id="trait"></b></div>
+<div class="caption flex justify-between items-end"><div><h3 id="name"></h3><div id="bio"></div></div><button class="circle" id="expand" aria-label="View photo"><svg><use href="#paw"/></svg></button></div></div>
+<div class="flex justify-between text-xs pt-5 px-1"><span id="group"></span><span id="life"></span></div>
+</article></div></section>
+<section id="breeds"><div class="wrap py-11">
+<small>✧ BREED COMPENDIUM</small>
+<div class="flex flex-wrap justify-between items-end gap-4"><div><h2>Find Your Favorite Breed</h2>
+<p>Explore over 150 breeds and see happy pups ready to brighten your day.</p></div>
+<form class="flex items-center rounded-full p-1"><select aria-label="Breed"></select><button class="primary">Show Dogs</button></form></div>
+<div id="filters" class="flex gap-2 flex-wrap my-6"></div>
+<article class="flex flex-wrap items-center gap-4 rounded-[28px] p-6 mb-6" id="featured">
+<span class="circle text-2xl">✪</span><div class="flex-1"><div class="flex flex-wrap gap-2 items-center"><h3 id="title"></h3><b class="active">Top Pick</b></div><p id="desc"></p></div>
+<button id="guide">Read Breed Guide</button></article>
+<p role="status" id="status"></p><div id="cards" class="grid sm:grid-cols-3 gap-6"></div>
+</div></section>
+<section id="gallery" class="text-center"><div class="wrap pt-10 pb-20">
+<small>✧ Community Snaps</small><h2>More Dogs to Love</h2>
+<p>A lively collection of everyday wagging tails, sweet snouts, and happy smiles.</p>
+<div id="photos" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 mb-10"></div>
+<button id="more">Show More Pups ↻</button><p id="notice" role="status"></p>
+</div></section><p class="text-center text-xs pb-5">Photos via Dog CEO · Names, ages and personalities are fictional.</p></main>
+<footer><div class="wrap flex justify-between py-6 text-xs gap-4"><p>Crafted with warmth for dog lovers everywhere.</p><a href="#top">Back to Top ↑</a><a href="https://dog.ceo/dog-api/">Dog CEO API</a></div></footer>
+<dialog><button aria-label="Close" class="circle absolute right-3 top-3" id="close">×</button><div id="detail"></div></dialog>
+</body></html>
